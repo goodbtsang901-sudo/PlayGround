@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>鐵幕線 — Vertical Slice</title>
+<style>
+:root{--ink:#171914;--paper:#ece7d8;--panel:#d8d2bf;--lime:#b9d94d;--red:#cb5947;--blue:#62a9c9;--line:#777766}*{box-sizing:border-box}body{margin:0;background:#292c27;color:var(--ink);font-family:Inter,"Noto Sans TC",sans-serif;overflow:hidden}button{font:inherit}.game{height:100vh;height:100dvh;display:grid;grid-template-rows:66px minmax(0,1fr) 92px;background:var(--paper)}.top{display:grid;grid-template-columns:190px 1fr 190px;align-items:center;border-bottom:3px solid var(--ink);padding:8px 16px}.brand{font-weight:950;font-size:20px;letter-spacing:1px}.brand span{color:#657c24}.round{text-align:center}.round strong{display:block;font-size:12px;letter-spacing:2px}.turn-card{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:5px 12px;border:2px solid var(--ink);background:var(--lime);font-weight:900}.turn-card.enemy{background:var(--red)}.resources{display:flex;justify-content:flex-end;gap:8px}.res{min-width:84px;border:2px solid var(--ink);background:#f4f0df;padding:5px 8px;text-align:center}.res b{display:block;font-size:17px}.res span{font-size:10px;font-weight:800;letter-spacing:.5px}.body{display:grid;grid-template-columns:230px minmax(360px,1fr) 230px;min-height:0}.left,.right{background:var(--panel);padding:12px;overflow:auto;border-right:2px solid var(--ink)}.right{border-right:0;border-left:2px solid var(--ink)}.map-wrap{position:relative;display:grid;place-items:center;padding:14px;background:#a9b0a0}.map{width:min(70vh,calc(100vw - 500px));max-width:720px;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:3px solid var(--ink);background:#898d7b;box-shadow:10px 10px 0 rgba(23,25,20,.18)}.hex{position:relative;border-right:1px solid rgba(23,25,20,.42);border-bottom:1px solid rgba(23,25,20,.42);display:grid;place-items:center;cursor:pointer;user-select:none}.hex.forest{background:#a7b590}.hex.road{background:#c5b89a}.hex.hill{background:#b4a37d}.hex.city{background:#929c87}.hex::before{content:"";position:absolute;left:7%;right:7%;top:7%;bottom:7%;border:1px solid rgba(255,255,255,.12)}.hex.valid::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(185,217,77,.28);z-index:5}.hex.target::after{background:var(--red);box-shadow:0 0 0 3px rgba(203,89,71,.3)}.hex.selected{outline:4px solid #fff;outline-offset:-5px;z-index:4}.hex.city.owned-blue{box-shadow:inset 0 0 0 5px var(--blue)}.hex.city.owned-red{box-shadow:inset 0 0 0 5px var(--red)}.hex.owned-blue:not(.city){border-top:4px solid var(--blue)}.hex.owned-red:not(.city){border-top:4px solid var(--red)}.unit{position:relative;z-index:3;width:72%;aspect-ratio:1;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:950;font-size:clamp(11px,1.7vw,20px);box-shadow:3px 3px 0 rgba(23,25,20,.25)}.unit.blue{background:var(--blue)}.unit.red{background:var(--red);color:#fff}.health{position:absolute;bottom:-8px;width:70%;height:7px;border:1px solid var(--ink);background:#eee}.health i{display:block;height:100%;background:var(--lime)}.panel-title{font-size:11px;font-weight:900;letter-spacing:2px;border-bottom:2px solid var(--ink);padding-bottom:7px;margin-bottom:9px}.card{border:2px solid var(--ink);background:#ebe6d4;margin-bottom:8px;padding:9px}.card h3{margin:0 0 5px;font-size:15px}.card p{margin:3px 0;font-size:12px}.statline{display:flex;justify-content:space-between;border-top:1px solid #aaa58f;padding-top:5px;margin-top:5px;font-weight:800;font-size:12px}.unit-action{width:100%;border:2px solid var(--ink);background:#f4f0df;margin-top:6px;padding:8px;font-weight:900;cursor:pointer}.unit-action.primary{background:var(--lime)}.unit-action:disabled{opacity:.38;cursor:not-allowed}.bottom{display:grid;grid-template-columns:230px 1fr 230px;border-top:3px solid var(--ink);background:#ece7d8}.log{padding:10px 14px;border-right:2px solid var(--ink);font-size:11px;line-height:1.45;overflow:hidden}.log div{border-bottom:1px dotted #aaa58f;padding:3px 0}.actions{display:flex;align-items:center;justify-content:center;gap:8px}.actions button{height:52px;border:2px solid var(--ink);background:#f4f0df;padding:0 18px;font-weight:900;cursor:pointer}.actions #endTurn{background:var(--lime)}.objectives{padding:10px 14px;border-left:2px solid var(--ink);font-size:12px}.objective{display:flex;justify-content:space-between;margin:5px 0}.meter{width:100%;height:8px;border:1px solid var(--ink);margin-top:7px}.meter i{height:100%;display:block;background:var(--lime)}.modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(23,25,20,.72)}.modal.show{display:grid}.modal-card{width:min(430px,calc(100vw - 32px));border:4px solid var(--ink);background:var(--paper);box-shadow:12px 12px 0 rgba(0,0,0,.25);padding:24px;text-align:center}.modal-card h1{margin:0 0 8px}.modal-card button{border:2px solid var(--ink);background:var(--lime);padding:10px 18px;font-weight:900;cursor:pointer}@media(max-width:800px){body{overflow:auto}.game{min-height:100dvh;height:auto}.top{grid-template-columns:110px 1fr 116px;padding:6px 8px}.brand{font-size:15px}.res{min-width:0;width:34px;padding:3px}.res span{font-size:8px}.body{grid-template-columns:1fr 138px}.left{display:none}.right{padding:7px}.map-wrap{padding:7px}.map{width:calc(100vw - 152px);max-width:none}.bottom{grid-template-columns:1fr 138px}.log{display:none}.objectives{font-size:10px;padding:7px}.actions button{height:44px;padding:0 8px;font-size:12px}.unit{border-width:2px}.card{padding:6px}.card p{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="game">
+<header class="top"><div class="brand">鐵幕線 <span>//</span></div><div class="round"><strong>作戰回合</strong><div id="turnLabel" class="turn-card">藍方行動</div></div><div class="resources"><div class="res"><span>鋼材</span><b id="steel">18</b></div><div class="res"><span>燃料</span><b id="fuel">12</b></div><div class="res"><span>情報</span><b id="intel">5</b></div></div></header>
+<main class="body"><aside class="left"><div class="panel-title">招募點</div><div id="recruitList"></div></aside><section class="map-wrap"><div id="map" class="map"></div></section><aside class="right"><div class="panel-title">選取單位</div><div id="inspector"><div class="card"><h3>未選取</h3><p>點選己方單位查看詳情。</p></div></div></aside></main>
+<footer class="bottom"><div class="log" id="log"></div><div class="actions"><button id="endTurn">結束回合</button></div><div class="objectives"><b>勝利目標</b><div class="objective"><span>佔領據點</span><span id="score">1 / 3</span></div><div class="meter"><i id="scoreMeter" style="width:33%"></i></div><div class="objective"><span>收束倒數</span><span id="shrink">12 回合</span></div></div></footer>
+</div>
+<div id="modal" class="modal"><div class="modal-card"><h1 id="modalTitle">勝利</h1><p id="modalText"></p><button id="restart">再戰一局</button></div></div>
+<script>
+const SIZE=8, BLUE='blue', RED='red';
+const units={
+ infantry:{name:'步兵',symbol:'步',cost:{steel:4,fuel:1,intel:0},upkeep:{steel:0,fuel:1,intel:0},atk:4,def:6,move:3,hp:10,desc:'佔領專家；城市防禦加成'},
+ ranger:{name:'遊騎兵',symbol:'騎',cost:{steel:5,fuel:3,intel:1},upkeep:{steel:0,fuel:1,intel:0},atk:6,def:4,move:4,hp:8,desc:'高機動；森林中移動無懲罰'},
+ armor:{name:'裝甲',symbol:'甲',cost:{steel:8,fuel:4,intel:1},upkeep:{steel:1,fuel:2,intel:0},atk:8,def:7,move:3,hp:12,desc:'正面火力；克制步兵'}
+};
+let state,selected=null;
+const mapEl=document.getElementById('map');
+function init(){
+ state={turn:1,side:BLUE,res:{steel:18,fuel:12,intel:5},units:[
+  makeUnit(BLUE,'infantry',1,6),makeUnit(BLUE,'ranger',1,7),makeUnit(BLUE,'armor',0,6),
+  makeUnit(RED,'infantry',6,1),makeUnit(RED,'ranger',6,0),makeUnit(RED,'armor',7,1)
+ ],cities:[{x:3,y:3,owner:null},{x:4,y:4,owner:null},{x:7,y:7,owner:RED},{x:0,y:7,owner:BLUE}],log:['藍方部署完成','奪取 3 座據點即可勝利']};
+ selected=null;document.getElementById('modal').classList.remove('show');render();
+}
+function makeUnit(owner,type,x,y){return {id:crypto.randomUUID(),owner,type,x,y,hp:units[type].hp,moved:false,acted:false}}
+function terrain(x,y){if((x+y)%11===0||(x===5&&y===4)||(x===2&&y===2))return 'hill';if((x+y)%7===0||(x===2&&y===5)||(x===5&&y===2))return 'forest';if(x===3||x===4)return 'road';return 'plain'}
+function cityAt(x,y){return state.cities.find(c=>c.x===x&&c.y===y)}
+function unitAt(x,y){return state.units.find(u=>u.x===x&&u.y===y&&u.hp>0)}
+function dist(a,b){return Math.abs(a.x-b.x)+Math.abs(a.y-b.y)}
+function render(){
+ mapEl.innerHTML='';
+ for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
+  const el=document.createElement('div'),u=unitAt(x,y),ci=cityAt(x,y),t=terrain(x,y);
+  el.className='hex '+t+(ci&&ci.owner?' owned-'+ci.owner:'');el.dataset.x=x;el.dataset.y=y;
+  if(selected&&selected.owner===state.side&&dist(selected,{x,y})<=availableMove(selected)&&!u&&selected.owner===state.side&&!selected.moved)el.classList.add('valid');
+  if(selected&&u&&u.owner!==selected.owner&&dist(selected,{x,y})<=1)el.classList.add('valid','target');
+  if(selected&&selected.x===x&&selected.y===y)el.classList.add('selected');
+  if(u){const ut=units[u.type];el.innerHTML=`<div class="unit ${u.owner}">${ut.symbol}<div class="health"><i style="width:${u.hp/ut.hp*100}%"></i></div></div>`}
+  else if(ci)el.innerHTML=`<div style="font-size:10px;font-weight:900;opacity:.7">◈</div>`;
+  el.onclick=()=>clickHex(x,y);mapEl.appendChild(el);
+ }
+ const res=state.res;document.getElementById('steel').textContent=res.steel;document.getElementById('fuel').textContent=res.fuel;document.getElementById('intel').textContent=res.intel;
+ document.getElementById('turnLabel').textContent=(state.side===BLUE?'藍方':'紅方')+'行動';document.getElementById('turnLabel').className='turn-card '+(state.side===RED?'enemy':'');
+ document.getElementById('shrink').textContent=(13-state.turn)+' 回合';
+ renderRecruit();renderInspector();renderLog();updateScore();
+}
+function availableMove(u){let m=units[u.type].move;if(terrain(u.x,u.y)==='hill')m-=1;return Math.max(1,m)}
+function clickHex(x,y){
+ if(state.side!==BLUE)return;
+ const u=unitAt(x,y);
+ if(selected){
+  if(u&&u.owner===BLUE){selected=u;render();return}
+  if(u&&u.owner===RED&&dist(selected,{x,y})<=1&&!selected.acted){attack(selected,u);return}
+  if(!u&&!selected.moved&&dist(selected,{x,y})<=availableMove(selected)){moveUnit(selected,x,y);return}
+ }
+ if(u&&u.owner===BLUE){selected=u}
+ render();
+}
+function moveUnit(u,x,y){u.x=x;u.y=y;u.moved=true;u.acted=true;const ci=cityAt(x,y);if(ci&&ci.owner!==u.owner&&u.type==='infantry'){ci.owner=u.owner;addLog('步兵佔領據點')}else if(ci&&ci.owner!==u.owner&&u.owner===BLUE){addLog('需步兵才能佔領據點')}render();}
+function attack(a,b){
+ const au=units[a.type],bu=units[b.type];let dmg=Math.max(2,au.atk-bu.def+3);
+ if(a.type==='armor'&&b.type==='infantry')dmg+=3;let counter=Math.random()<.45?Math.max(1,bu.atk-au.def):0;
+ b.hp-=dmg;a.hp-=counter;a.acted=true;a.moved=true;if(b.hp<=0){b.hp=0;state.units=state.units.filter(u=>u!==b);addLog(`${au.name}擊潰敵軍，造成 ${dmg} 傷害`)}else addLog(`交戰：造成 ${dmg} 傷害，受到 ${counter} 傷害`);if(a.hp<=0)state.units=state.units.filter(u=>u!==a);selected=a.hp>0?a:null;render();checkEnd();
+}
+function renderRecruit(){const el=document.getElementById('recruitList');el.innerHTML='';for(const [key,u] of Object.entries(units)){const c=u.cost;const div=document.createElement('div');div.className='card';div.innerHTML=`<h3>${u.symbol} ${u.name}</h3><p>鋼 ${c.steel}／燃 ${c.fuel}／資 ${c.intel}</p><div class="statline"><span>攻 ${u.atk}</span><span>防 ${u.def}</span><span>移 ${u.move}</span></div>`;const b=document.createElement('button');b.className='unit-action primary';b.textContent='部署單位';b.onclick=()=>recruit(key);div.appendChild(b);el.appendChild(div)}}
+function recruit(type){const u=units[type],r=state.res;if(r.steel<u.cost.steel||r.fuel<u.cost.fuel||r.intel<u.cost.intel)return addLog('資源不足，部署取消');const spot=state.side===BLUE?[{x:0,y:7},{x:1,y:7},{x:0,y:6},{x:1,y:6}]:[{x:7,y:0},{x:6,y:0},{x:7,y:1},{x:6,y:1}];const p=spot.find(q=>!unitAt(q.x,q.y));if(!p)return addLog('部署區已滿');r.steel-=u.cost.steel;r.fuel-=u.cost.fuel;r.intel-=u.cost.intel;const nu=makeUnit(state.side,type,p.x,p.y);nu.moved=true;nu.acted=true;state.units.push(nu);addLog(`部署${u.name}：消耗鋼${u.cost.steel} 燃料${u.cost.fuel}`);render()}
+function renderInspector(){const el=document.getElementById('inspector');if(!selected||!selected.hp){el.innerHTML='<div class="card"><h3>未選取</h3><p>點選己方單位查看詳情。</p></div>';return}const u=units[selected.type];el.innerHTML=`<div class="card"><h3>${u.symbol} ${u.name}</h3><p>${u.desc}</p><div class="statline"><span>生命 ${selected.hp}/${u.hp}</span><span>移動 ${u.move}</span></div><div class="statline"><span>攻擊 ${u.atk}</span><span>防禦 ${u.def}</span></div><button id="waitAction" class="unit-action">待命（結束行動）</button></div>`;document.getElementById('waitAction').onclick=()=>{selected.moved=true;selected.acted=true;selected=null;render()}}
+function addLog(s){state.log.unshift(s);state.log=state.log.slice(0,5)}function renderLog(){document.getElementById('log').innerHTML=state.log.map(s=>`<div>${s}</div>`).join('')}
+function updateScore(){let blue=state.cities.filter(c=>c.owner===BLUE).length;document.getElementById('score').textContent=blue+' / 3';document.getElementById('scoreMeter').style.width=(blue/3*100)+'%' }
+function endTurn(){if(state.side!==BLUE)return;state.side=RED;selected=null;render();addLog('敵方開始行動');setTimeout(enemyTurn,420)}
+document.getElementById('endTurn').onclick=endTurn;
+function enemyTurn(){
+ const reds=state.units.filter(u=>u.owner===RED&&!u.moved);for(const u of reds){let targets=state.units.filter(v=>v.owner===BLUE).sort((a,b)=>dist(u,a)-dist(u,b));if(targets.length){const t=targets[0],d=dist(u,t);if(d<=1)attackRaw(u,t);else{let dx=Math.sign(t.x-u.x),dy=Math.sign(t.y-u.y);let nx=u.x+(dx&&d>0?dx:0),ny=u.y+(dy&&d>0&&!dx?dy:0);if(!unitAt(nx,ny)&&nx>=0&&nx<SIZE&&ny>=0&&ny<SIZE){u.x=nx;u.y=ny}}u.moved=true}}
+ collect();checkEnd();if(state.side===RED){state.side=BLUE;state.turn++;resetUnits();collect();checkEnd();render()}
+}
+function attackRaw(a,b){const au=units[a.type],bu=units[b.type];let dmg=Math.max(2,au.atk-bu.def+2);b.hp-=dmg;a.acted=true;if(b.hp<=0)state.units=state.units.filter(u=>u!==b);else a.hp-=Math.max(1,bu.atk-au.def);if(a.hp<=0)state.units=state.units.filter(u=>u!==a);addLog(`敵軍攻擊：造成 ${dmg} 傷害`)}
+function resetUnits(){for(const u of state.units){u.moved=false;u.acted=false}}
+function collect(){for(const c of state.cities){if(c.owner==='blue'||c.owner==='red'){const owner=c.owner;const gain=owner===state.side?2:0;if(gain){} }}
+ const blueCities=state.cities.filter(c=>c.owner===BLUE).length,redCities=state.cities.filter(c=>c.owner===RED).length;
+ if(state.side===BLUE){state.res.steel+=blueCities*2;state.res.fuel+=blueCities;state.res.intel+=blueCities===3?1:0}else{state.res.steel=Math.max(0,state.res.steel);}
+ // Red receives resources silently, but blue's upkeep is paid at round start
+ if(state.turn>1&&state.side===BLUE){let maintenance=state.units.filter(u=>u.owner===BLUE).reduce((n,u)=>n+units[u.type].upkeep.fuel,0);state.res.fuel-=maintenance;if(state.res.fuel<0){state.res.fuel=0;addLog('燃料不足：維護即將削弱部隊')}}
+}
+function checkEnd(){const blue=state.cities.filter(c=>c.owner===BLUE).length,red=state.cities.filter(c=>c.owner===RED).length;if(blue>=3)return showEnd(true,'據點勝利','藍軍已控制三座據點。');if(red>=3)return showEnd(false,'敵軍勝利','紅軍控制了三座據點。');if(state.turn>=13)return showEnd(blue>=red,true?'平局':'收束判定','第12回合結束，依據點數決定勝負。')}
+function showEnd(win,title,text){const modal=document.getElementById('modal');document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;modal.classList.add('show')}
+document.getElementById('restart').onclick=init;
+init();
+</script>
+</body>
+</html>
